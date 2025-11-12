@@ -1,0 +1,14 @@
+# 1. OpenJDK 21 기반 이미지
+FROM eclipse-temurin:21-jdk-jammy
+
+# 2. 작업 디렉토리 생성
+WORKDIR /app
+
+# 3. 빌드된 JAR 복사
+COPY game-0.0.1-SNAPSHOT.jar app.jar
+
+# 4. 컨테이너 시작 시 JAR 실행
+ENTRYPOINT ["java","-jar","/app/app.jar"]
+
+# 5. (선택) 컨테이너 포트 노출
+EXPOSE 8080
